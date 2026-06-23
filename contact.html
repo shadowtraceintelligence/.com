@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - ShadowTrace Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">STI</div>
+       <div>Shadow<span class="brand-gold">Trace</span> Intelligence</div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ceo.html">CEO</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="wantedlist.html">Wanted</a></li>
+        <li><a href="scammers.html">Scammers</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="btn-report">Report A Case</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-header">
+      <h1>Report A <span class="gold">Case</span></h1>
+      <p>All inquiries are confidential. Our team will respond within 24 hours.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <aside class="contact-info">
+        <h3>Get In Touch</h3>
+        <div class="contact-item">
+          <div class="ico">@</div>
+          <div><strong>Email</strong>shadowtrace.investigations@gmail.com</div>
+        </div>
+        
+        <div class="contact-item">
+          
+          
+        </div>
+        <div class="contact-item">
+          <div class="ico">⌚</div>
+          <div><strong>Hours</strong>24/7 — Emergency response available</div>
+        </div>
+
+        <div class="notice" style="margin-top:1.5rem;">
+          <strong>Confidentiality:</strong> All information you submit is encrypted and reviewed only by our investigation team.
+        </div>
+      </aside>
+
+      <section class="contact-form">
+        <div id="form-success" class="form-success">
+          ✓ Thank you. Your message has been sent. We will respond within 24 hours.
+        </div>
+
+        <!--
+          IMPORTANT: Replace YOUR_FORM_ID below with your actual Formspree form ID.
+          1. Sign up at https://formspree.io
+          2. Create a new form
+          3. Copy the form endpoint (looks like https://formspree.io/f/abcd1234)
+          4. Replace the action attribute below
+        -->
+        <form id="contact-form" action="https://formspree.io/f/xyklnqyp" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required placeholder="you@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address *</label>
+            <input type="text" id="address" name="address" required placeholder="Street, City, Country" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" name="message" required placeholder="Describe your case in as much detail as possible..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>ShadowTrace</h4>
+        <p>Professional private investigation services. Discreet, decisive, and dedicated to revealing the truth.</p>
+        <div class="social-links"><a href="#">f</a><a href="#">X</a><a href="#">IG</a><a href="#">in</a><a href="#">YT</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="ceo.html">Our CEO</a></li>
+          <li><a href="news.html">Latest News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Reports</h4>
+        <ul>
+          <li><a href="wantedlist.html">Wanted List</a></li>
+          <li><a href="scammers.html">Known Scammers</a></li>
+          <li><a href="contact.html">Report A Case</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><strong style="color:#fff;">Email:</strong><br />shadowtrace.investigations@gmail.com</p>
+        
+      
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> ShadowTrace Intelligence. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form - submit via Formspree AJAX so we can show inline success
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    if (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const data = new FormData(form);
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            form.reset();
+            success.classList.add('show');
+            success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            alert('There was a problem sending your message. Please try again or email us directly.');
+          }
+        } catch (err) {
+          alert('Network error. Please check your connection and try again.');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
